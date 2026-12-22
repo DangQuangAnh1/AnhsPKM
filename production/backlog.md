@@ -7,10 +7,10 @@ Ký hiệu: `[ ]` chưa làm, `[x]` xong, `[!]` kẹt (xem ket.md), `[cần-unit
 
 - [x] G0-01 [kiem-thu] Chạy `bash tools/kiem-tra.sh nhanh`. Kiểm tra hook Claude chặn được việc ghi vào game gốc và chặn `git push`. Nếu có `gitleaks`: bật `git config core.hooksPath .githooks`. Nếu chưa có: không bật (vì hook sẽ chặn mọi commit), ghi "cần cài gitleaks" vào báo cáo, làm tiếp
 - [x] G0-02 [khao-co] `bash tools/goc.sh giai-ma`. Viết `docs/game-goc/ban-do-code.md`: mỗi package một dòng (làm gì, class chính, dùng lại hay bỏ)
-- [ ] G0-03 [khao-co] Tìm class đọc sprite (`spr_`) và bản đồ. Viết `docs/game-goc/dinh-dang-sprite.md` và `dinh-dang-ban-do.md`. sau: G0-02
+- [x] G0-03 [khao-co] Tìm class đọc sprite (`spr_`) và bản đồ. Viết `docs/game-goc/dinh-dang-sprite.md` và `dinh-dang-ban-do.md`. sau: G0-02
 - [ ] G0-04 [nhap-lieu] Thử nhập 1 bản đồ (map_0) và 1 sprite có hoạt ảnh ra PNG + JSON, kèm ảnh xem trước trong build/. Không được thì báo kẹt ngay. sau: G0-03
 - [x] G0-05 [lap-trinh-loi] Cài đặt `IRng` (PCG32 hoặc xorshift, có hạt giống) và hàm `Hash(seed, n)`, kèm test. `IRng` nhận nhãn giống `BattleRandom.next(nhãn, 100, trace)` của bản gốc, và có bản `IRng` đọc từ chuỗi số cho trước để chạy file golden
-- [ ] G0-06 [khao-co] Kiểm tra bộ đối chiếu: `bash tools/goc.sh oracle tools/oracle/KhacHe.java` phải in ra 7 hệ và 7 cặp khắc. Không chạy được thì báo kẹt (G1-02 phụ thuộc vào nó)
+- [x] G0-06 [khao-co] Kiểm tra bộ đối chiếu: `bash tools/goc.sh oracle tools/oracle/KhacHe.java` phải in ra 7 hệ và 7 cặp khắc. Không chạy được thì báo kẹt (G1-02 phụ thuộc vào nó)
 
 ## Giai đoạn 1: Dữ liệu và nghiên cứu
 
@@ -27,6 +27,9 @@ Ký hiệu: `[ ]` chưa làm, `[x]` xong, `[!]` kẹt (xem ket.md), `[cần-unit
 - [ ] G1-10 [nhap-lieu] Importer: sự kiện và nhiệm vụ sang ngôn ngữ mới. sau: G1-06
 - [ ] G1-11 [nhap-lieu] Importer: toàn bộ bản đồ, ảnh, sprite, UI. sau: G0-04
 - [ ] G1-12 [nhap-lieu] Lệnh `tat-ca` và `kiem`, có báo cáo lỗi. sau: G1-08, G1-09, G1-10, G1-11
+- [ ] G1-13 [khao-co] Di chuyển: `WorldEngine.tickMovement`, `resolveTerrainStep` (trượt góc), trượt băng XHT-C3 (`sourceIceCanCarry`), ô nước cần huy hiệu 3. Golden bằng oracle. `docs/game-goc/di-chuyen.md`. sau: G0-03
+- [ ] G1-14 [khao-co] Bảng phòng: trích 147 `definition(` trong `*RoomCatalog` và các `tryTransition` trong `<Vùng>Runtime` thành dữ liệu (oracle gọi `WorldRoomCatalog.room(s,r)`), gồm actor, cửa, đích đến. Xuất JSON cho importer. `docs/game-goc/bang-phong.md`. sau: G0-03
+- [ ] G1-15 [khao-co] `backPic` và màu nền theo vùng; state 9–12 của sprite nhân vật chính. `docs/game-goc/nen-va-sprite-them.md`. sau: G0-03
 
 ## Giai đoạn 2: Lõi và save
 
