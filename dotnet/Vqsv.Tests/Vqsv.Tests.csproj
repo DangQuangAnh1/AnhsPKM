@@ -9,6 +9,8 @@
   <ItemGroup>
     <Compile Include="$(GameDir)Core.Tests\**\*.cs" />
     <Compile Include="TestOnly\**\*.cs" />
+    <!-- Test importer: cần Vqsv.Importer (net10), nên nằm ngoài Assets để Unity không biên dịch -->
+    <Compile Include="Nhap\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
@@ -18,5 +20,6 @@
   <ItemGroup>
     <ProjectReference Include="..\Vqsv.Core\Vqsv.Core.csproj" />
     <ProjectReference Include="..\Vqsv.Security\Vqsv.Security.csproj" />
+    <ProjectReference Include="..\Vqsv.Importer\Vqsv.Importer.csproj" />
   </ItemGroup>
 </Project>

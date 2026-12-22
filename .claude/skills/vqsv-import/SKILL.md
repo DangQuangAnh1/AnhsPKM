@@ -24,8 +24,8 @@ Importer đọc `$VQSV_GOC/app/modules`. Có thể gọi logic đọc file của
 | Nhiệm vụ | `script/decoded/mTask`, `bTask`, `bqTask` | `Content/nhiem-vu/` | Đếm và báo số nhiệm vụ chính, phụ |
 | Pet, kỹ năng, trạng thái | `vqsv.pet.data`, `vqsv.battle.data`, `script/bufDebuf`, `petArea` | `Content/pet/`, `ky-nang/`, `trang-thai/` | Nếu dữ liệu nằm trong code Java (bảng hằng số) thì chuyển sang JSON |
 | Bản đồ | `map/decoded/*.json` (102 file) | `Content/ban-do/` | Lớp ô, vùng va chạm, điểm dịch chuyển, NPC. Unity dựng Tilemap từ đây sau |
-| Ảnh | `img`, `tex` (đã là PNG) | `Assets/Art/goc/` | Chép và đặt tên lại. Không đổi điểm ảnh |
-| Sprite | `spr/original` (325 file, chưa giải mã) | `Assets/Art/sprite/` + `Content/sprite/` | Viết bộ giải mã theo class đọc sprite của bản gốc. Ra sheet PNG và JSON khung hình, nhịp |
+| Ảnh | `img`, `tex` (đã là PNG) | `Content/anh/img_N.png` | Chép nguyên byte (giữ palette, tRNS). Không đổi điểm ảnh |
+| Sprite | `spr/original` (325 file) + `script/original/sprite.mid` | `Content/sprites/spr_N.json` (ảnh dùng `Content/anh/`) | Đã có `SpriteNhap` (G0-04, khớp golden). Còn thiếu: `fallbackImageMappings` cho 20 hàng `[-1,-1]`, hàng 248 thiếu img_239, sprite Cầu Vồng/V4/viết cứng. Bản đồ: `BanDoNhap`, ra `Content/maps/map_N.json` + `Content/tileset/mod_K.json`, đọc `.mid` gốc (không dùng map/decoded) |
 | UI | `ui/decoded` (42 file) | `Content/ui/` | Bố cục tham khảo cho phần hiển thị |
 | Âm thanh | `sound/original` (7 file `.mid`) | `Assets/Audio/` | Kiểm tra xem đây là MIDI thật hay chỉ là đuôi `.mid` của game |
 
