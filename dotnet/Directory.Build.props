@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GameDir>$(MSBuildThisFileDirectory)..\Assets\Game\</GameDir>
+  </PropertyGroup>
+</Project>

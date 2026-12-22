@@ -1,0 +1,80 @@
+{
+  "env": {
+    "VQSV_GOC": "E:/VQSV/VQSV-Liet-Hoa-Rebuild",
+    "VQSV_GOC_SRC": "E:/VQSV/vqsv-goc-src",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "permissions": {
+    "additionalDirectories": [
+      "E:/VQSV/VQSV-Liet-Hoa-Rebuild",
+      "E:/VQSV/vqsv-goc-src"
+    ],
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git switch:*)",
+      "Bash(git checkout:*)",
+      "Bash(git branch:*)",
+      "Bash(git merge:*)",
+      "Bash(git stash:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet test:*)",
+      "Bash(dotnet run:*)",
+      "Bash(dotnet restore:*)",
+      "Bash(dotnet sln:*)",
+      "Bash(dotnet new:*)",
+      "Bash(dotnet add:*)",
+      "Bash(bash tools/goc.sh:*)",
+      "Bash(bash tools/kiem-tra.sh:*)",
+      "Bash(bash tools/unity.sh:*)",
+      "Bash(gitleaks:*)",
+      "Bash(adb devices:*)",
+      "Bash(adb install:*)",
+      "Bash(adb logcat:*)",
+      "Bash(adb exec-out:*)",
+      "Bash(adb shell:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(unzip -l:*)",
+      "Bash(unzip -p:*)",
+      "Bash(mkdir:*)",
+      "Bash(python -I:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(git push)",
+      "Read(**/*.keystore)",
+      "Read(**/*.jks)",
+      "Read(**/.env)",
+      "Read(**/.env.*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/chan.py\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/trang-thai.py\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

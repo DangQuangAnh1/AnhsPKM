@@ -1,0 +1,37 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/*.csproj
+/*.sln.DotSettings.user
+.vs/
+*.apk
+*.aab
+*.unitypackage
+
+# dotnet
+bin/
+obj/
+TestResults/
+
+# Bí mật
+*.keystore
+*.jks
+.env
+.env.*
+.claude/settings.local.json
+
+# Công cụ tải về
+tools/bin/
+build/
+
+# Game gốc, bản dịch ngược và file nén nằm cạnh repo: chỉ đọc, không bao giờ commit
+/VQSV-Liet-Hoa-Rebuild/
+/vqsv-goc-src/
+/vqsv.zip
+*.zip

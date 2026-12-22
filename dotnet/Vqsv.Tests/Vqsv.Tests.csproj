@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Chạy test trong Assets/Game/Core.Tests bằng dotnet, không cần Unity. Unity Test Framework cũng dùng NUnit. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(GameDir)Core.Tests\**\*.cs" />
+    <Compile Include="TestOnly\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Vqsv.Core\Vqsv.Core.csproj" />
+    <ProjectReference Include="..\Vqsv.Security\Vqsv.Security.csproj" />
+  </ItemGroup>
+</Project>

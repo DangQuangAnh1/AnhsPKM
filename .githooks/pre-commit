@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Chặn commit nếu lộ bí mật hoặc test Lõi hỏng. Bật bằng: git config core.hooksPath .githooks
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+if command -v gitleaks >/dev/null; then
+  gitleaks git --pre-commit --staged --redact --no-banner . || { echo "pre-commit: gitleaks thấy bí mật trong thay đổi." >&2; exit 1; }
+else
+  echo "pre-commit: chưa cài gitleaks (winget install gitleaks.gitleaks). Không cho commit." >&2; exit 1
+fi
+
+if git diff --cached --name-only | grep -qE '\.(cs|csproj)$'; then
+  dotnet test Vqsv.sln -nologo -v q >/dev/null 2>&1 || { echo "pre-commit: dotnet test hỏng. Chạy: bash tools/kiem-tra.sh" >&2; exit 1; }
+fi
+exit 0

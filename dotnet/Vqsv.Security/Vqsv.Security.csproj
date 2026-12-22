@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <RootNamespace>Vqsv.Security</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(GameDir)Security\**\*.cs" />
+    <ProjectReference Include="..\Vqsv.Core\Vqsv.Core.csproj" />
+  </ItemGroup>
+</Project>

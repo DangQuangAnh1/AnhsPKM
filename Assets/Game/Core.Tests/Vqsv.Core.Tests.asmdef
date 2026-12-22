@@ -1,0 +1,13 @@
+{
+    "name": "Vqsv.Core.Tests",
+    "rootNamespace": "Vqsv.Core.Tests",
+    "references": ["Vqsv.Core", "Vqsv.Security", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+    "noEngineReferences": true
+}
