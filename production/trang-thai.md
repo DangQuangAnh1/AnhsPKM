@@ -1,9 +1,9 @@
 # Trạng thái
 
-giai đoạn: 0
-nhánh: giai-doan-0
-đang làm: G0-05 (chờ kiem-thu), G0-03 + G0-06 (khao-co)
-việc xong gần nhất: G0-02 (docs/game-goc/ban-do-code.md)
+giai đoạn: 1
+nhánh: giai-doan-1
+đang làm: G1-01 + G1-02 (khao-co)
+việc xong gần nhất: cổng giai đoạn 0 ĐẠT (65/65 test, hook 24 ca, gitleaks bật, oracle chạy, nhập thử 102 map + 325 sprite khớp class gốc). Giai đoạn 1 đã xong G1-06
 có Unity: không
 chạy được game gốc: có (Java 26 kèm trong game, `bash tools/goc.sh chay`)
 mốc dừng đang chờ: (không)
