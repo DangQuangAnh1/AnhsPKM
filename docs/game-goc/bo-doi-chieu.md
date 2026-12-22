@@ -1,0 +1,7 @@
+# Bộ đối chiếu (oracle)
+
+- Lệnh: `bash tools/goc.sh oracle tools/oracle/KhacHe.java > docs/game-goc/oracle-khac-he.json`. Chạy được (2026-12-22), mất khoảng 1,2 giây (runtime đã có sẵn trong `build/goc-exe`, lần đầu phải chép khoảng 125 MB). Kết quả: 7 hệ (id 0..6: hoa, moc, tho, thuy, dien, quy, phong) và 7 cặp khắc `[0,1] [1,2] [2,3] [3,0] [4,5] [5,6] [6,4]`, tức Hỏa>Mộc>Thổ>Thủy>Hỏa và Điện>Quỷ>Phong>Điện.
+- Cách chạy: launcher jpackage `build/goc-exe/oracle.exe` với `app/oracle.cfg`, main class là `com.sun.tools.javac.launcher.SourceLauncher` (chạy thẳng file `.java`). Classpath gồm `vqsv-offline.jar` rồi `vqsv-liet-hoa-rebuild.jar`, đã đặt `-Djava.awt.headless=true`, nên không mở cửa sổ.
+- Viết oracle mới: tạo `tools/oracle/<Ten>.java`, trong đó chỉ có một `public class <Ten>` có `main`, rồi `import` hoặc gọi thẳng `vqsv.*`. Class gốc nạp được trực tiếp. Hàm `private` thì gọi qua reflection (`getDeclaredMethod(...).setAccessible(true)`), như `BattleUnit.beats`. Tự in JSON ra stdout, nhớ đảm bảo chỉ JSON đi ra stdout. Tham số dòng lệnh sau tên file được chuyển vào `main`.
+- `-Dvqsv.modules`: `goc.sh` đã tự đặt bằng `$VQSV_GOC/app/modules`. Chỉ cần khi oracle đọc dữ liệu qua `vqsv.core.GameConfig.defaultConfig()`, vì không có thuộc tính này thì nó lấy `<user.dir>/../modules`, sẽ sai. Oracle chỉ dùng bảng tĩnh như KhacHe thì không cần.
+- Lưu ý: thứ tự `PetCombatElement.values()` trùng với `runtimeId`. KhacHe dùng chỉ số mảng làm id cho `beats(int,int)`.
